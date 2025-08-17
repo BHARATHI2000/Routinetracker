@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routine Tracker - Together</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="particles-container">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-heart"></i> Routine Tracker</h1>
+                <p>Track your daily routines together</p>
+            </div>
+            <div class="login-form">
+                <h2>Choose Your Profile</h2>
+                <div class="user-selection">
+                    <button class="user-btn" data-user="partner1">
+                        <i class="fas fa-user"></i>
+                        <span>Partner 1</span>
+                    </button>
+                    <button class="user-btn" data-user="partner2">
+                        <i class="fas fa-user"></i>
+                        <span>Partner 2</span>
+                    </button>
+                </div>
+                <div class="setup-section">
+                    <button id="setupBtn" class="setup-btn">
+                        <i class="fas fa-cog"></i> Setup Names
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="setupScreen" class="screen">
+        <div class="setup-container">
+            <h2>Setup Your Names</h2>
+            <div class="name-inputs">
+                <div class="input-group">
+                    <label for="partner1Name">Partner 1 Name:</label>
+                    <input type="text" id="partner1Name" placeholder="Enter first partner's name">
+                </div>
+                <div class="input-group">
+                    <label for="partner2Name">Partner 2 Name:</label>
+                    <input type="text" id="partner2Name" placeholder="Enter second partner's name">
+                </div>
+            </div>
+            <div class="setup-actions">
+                <button id="saveNamesBtn" class="primary-btn">Save Names</button>
+                <button id="backToLoginBtn" class="secondary-btn">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="appScreen" class="screen">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-heart"></i> Routine Tracker</h1>
+                <div class="user-info">
+                    <span id="currentUserName">Welcome!</span>
+                    <button id="switchUserBtn" class="switch-btn">
+                        <i class="fas fa-exchange-alt"></i> Switch User
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="nav-btn" data-tab="my-routines">
+                <i class="fas fa-list-check"></i> My Routines
+            </button>
+            <button class="nav-btn" data-tab="partner-view">
+                <i class="fas fa-heart"></i> Partner's Progress
+            </button>
+            <button class="nav-btn" data-tab="stats">
+                <i class="fas fa-chart-line"></i> Statistics
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="today-overview">
+                        <h2>Today's Overview</h2>
+                        <div class="progress-circle">
+                            <div class="circle-progress" id="todayProgress">
+                                <span id="todayPercentage">0%</span>
+                            </div>
+                        </div>
+                        <p id="todayTasks">0 of 0 tasks completed</p>
+                    </div>
+                    
+                    <div class="quick-stats">
+                        <h2>Quick Stats</h2>
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <i class="fas fa-fire"></i>
+                                <span class="stat-number" id="currentStreak">0</span>
+                                <span class="stat-label">Day Streak</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-trophy"></i>
+                                <span class="stat-number" id="totalCompleted">0</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-calendar-check"></i>
+                                <span class="stat-number" id="weekProgress">0%</span>
+                                <span class="stat-label">Week Progress</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activities">
+                        <h2>Recent Activities</h2>
+                        <div id="recentList" class="activity-list">
+                            <p class="no-data">No recent activities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Routines Tab -->
+            <div id="my-routines" class="tab-content">
+                <div class="routines-header">
+                    <h2>My Routines</h2>
+                    <button id="addRoutineBtn" class="primary-btn">
+                        <i class="fas fa-plus"></i> Add Routine
+                    </button>
+                </div>
+                
+                <div class="routines-grid" id="routinesGrid">
+                    <div class="no-routines">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>No routines yet. Add your first routine to get started!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partner View Tab -->
+            <div id="partner-view" class="tab-content">
+                <div class="partner-header">
+                    <h2 id="partnerViewTitle">Partner's Progress</h2>
+                </div>
+                
+                <div class="partner-overview">
+                    <div class="partner-stats">
+                        <div class="partner-progress">
+                            <div class="circle-progress" id="partnerProgress">
+                                <span id="partnerPercentage">0%</span>
+                            </div>
+                            <p id="partnerTasks">0 of 0 tasks completed today</p>
+                        </div>
+                        
+                        <div class="partner-achievements">
+                            <div class="achievement">
+                                <i class="fas fa-fire"></i>
+                                <span id="partnerStreak">0</span>
+                                <label>Day Streak</label>
+                            </div>
+                            <div class="achievement">
+                                <i class="fas fa-star"></i>
+                                <span id="partnerWeekProgress">0%</span>
+                                <label>Week Progress</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="partner-routines">
+                    <h3>Today's Routines</h3>
+                    <div id="partnerRoutinesList" class="partner-routines-list">
+                        <p class="no-data">No routines to display</p>
+                    </div>
+                </div>
+
+                <div class="encouragement-section">
+                    <h3>Send Encouragement</h3>
+                    <div class="encouragement-buttons">
+                        <button class="encourage-btn" data-message="Great job! 💪">
+                            <i class="fas fa-thumbs-up"></i> Great job!
+                        </button>
+                        <button class="encourage-btn" data-message="You got this! 🌟">
+                            <i class="fas fa-star"></i> You got this!
+                        </button>
+                        <button class="encourage-btn" data-message="So proud of you! ❤️">
+                            <i class="fas fa-heart"></i> So proud!
+                        </button>
+                        <button class="encourage-btn" data-message="Keep it up! 🔥">
+                            <i class="fas fa-fire"></i> Keep it up!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Tab -->
+            <div id="stats" class="tab-content">
+                <div class="stats-header">
+                    <h2>Statistics</h2>
+                </div>
+                
+                <div class="stats-overview">
+                    <div class="comparison-section">
+                        <h3>Progress Comparison</h3>
+                        <div class="comparison-chart">
+                            <div class="comparison-bar">
+                                <span class="bar-label" id="yourNameLabel">You</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="yourProgressBar" style="width: 0%"></div>
+                                </div>
+                                <span class="bar-percentage" id="yourProgressPercent">0%</span>
+                            </div>
+                            <div class="comparison-bar">
+                                <span class="bar-label" id="partnerNameLabel">Partner</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="partnerProgressBar" style="width: 0%"></div>
+                                </div>
+                                <span class="bar-percentage" id="partnerProgressPercent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="weekly-overview">
+                        <h3>This Week</h3>
+                        <div class="week-chart" id="weekChart">
+                            <!-- Weekly progress chart will be generated here -->
+                        </div>
+                    </div>
+
+                    <div class="achievements-section">
+                        <h3>Achievements</h3>
+                        <div class="achievements-grid">
+                            <div class="achievement-badge" id="streak3">
+                                <i class="fas fa-fire"></i>
+                                <span>3 Day Streak</span>
+                            </div>
+                            <div class="achievement-badge" id="streak7">
+                                <i class="fas fa-calendar-week"></i>
+                                <span>1 Week Streak</span>
+                            </div>
+                            <div class="achievement-badge" id="perfect">
+                                <i class="fas fa-star"></i>
+                                <span>Perfect Day</span>
+                            </div>
+                            <div class="achievement-badge" id="consistent">
+                                <i class="fas fa-trophy"></i>
+                                <span>Consistent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Routine Modal -->
+    <div id="addRoutineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Routine</h3>
+                <button class="close-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="routineName">Routine Name:</label>
+                    <input type="text" id="routineName" placeholder="e.g., Morning Exercise">
+                </div>
+                <div class="input-group">
+                    <label for="routineDescription">Description (optional):</label>
+                    <textarea id="routineDescription" placeholder="Add a description..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="routineCategory">Category:</label>
+                    <select id="routineCategory">
+                        <option value="health">Health & Fitness</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="personal">Personal Care</option>
+                        <option value="learning">Learning</option>
+                        <option value="relationship">Relationship</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="routineTime">Preferred Time:</label>
+                    <select id="routineTime">
+                        <option value="morning">Morning</option>
+                        <option value="afternoon">Afternoon</option>
+                        <option value="evening">Evening</option>
+                        <option value="anytime">Anytime</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveRoutineBtn" class="primary-btn">Save Routine</button>
+                <button id="cancelRoutineBtn" class="secondary-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
